@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="zh-CN" class="codex-dream-skin dream-visualizer-active dream-visualizer-sonic-topography dream-theme-light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dream Skin background safety harness</title>
+  <link rel="stylesheet" href="../assets/visualizer-skin.css">
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; display: grid; grid-template-columns: 250px 1fr; height: 100vh; color: #172033; font: 15px/1.5 "Segoe UI Variable", "Microsoft YaHei UI", sans-serif; }
+    .app-shell-left-panel { padding: 18px; border-right: 1px solid #d9deea; }
+    .app-shell-left-panel nav { display: grid; gap: 8px; margin-top: 18px; }
+    button { min-height: 38px; border: 1px solid #cbd2df; border-radius: 8px; background: #fff; color: #172033; cursor: pointer; }
+    button:focus-visible { outline: 3px solid #6a62ff; outline-offset: 2px; }
+    .main-surface { min-width: 0; }
+    .app-header-tint { display: flex; align-items: center; gap: 12px; height: 58px; padding: 0 20px; border-bottom: 1px solid #d9deea; }
+    [role="main"] { height: calc(100vh - 58px); overflow: auto; padding: 48px clamp(24px, 7vw, 96px) 130px; }
+    .reading-card { max-width: 760px; padding: 28px; border: 1px solid rgba(30,42,64,.14); border-radius: 14px; background: rgba(255,255,255,.96); box-shadow: 0 12px 40px rgba(40,52,74,.08); }
+    .composer-surface-chrome { position: fixed; right: 32px; bottom: 24px; width: min(620px, calc(100vw - 330px)); padding: 14px; border: 1px solid #cbd2df; border-radius: 14px; }
+    #drawer-state { margin-left: auto; font-size: 13px; color: #576179; }
+    @media (max-width: 720px) { body { grid-template-columns: 76px 1fr; } .app-shell-left-panel span { display: none; } .composer-surface-chrome { width: calc(100vw - 116px); } }
+  </style>
+  <script src="../assets/music-visualizer.js"></script>
+</head>
+<body>
+  <div id="codex-dream-skin-chrome" aria-hidden="true"></div>
+  <aside class="app-shell-left-panel" aria-label="项目侧边栏">
+    <strong>CODEX</strong>
+    <nav>
+      <button id="sidebar-toggle" type="button" aria-expanded="false">打开项目菜单</button>
+      <button type="button"><span>项目 Alpha</span></button>
+      <button type="button"><span>项目 Beta</span></button>
+    </nav>
+  </aside>
+  <main class="main-surface">
+    <header class="app-header-tint">
+      <strong>背景安全测试</strong>
+      <span id="drawer-state" role="status">菜单已关闭</span>
+    </header>
+    <section role="main" class="dream-home">
+      <article class="reading-card" data-message-author-role="assistant">
+        <h1>文字必须始终在动态壁纸之上</h1>
+        <p>这个测试页只验证背景层级、指针命中和原生布局尺寸。Canvas 不得遮挡任何文字或按钮。</p>
+        <button id="content-action" type="button">交互测试</button>
+      </article>
+      <div class="composer-surface-chrome">输入区保持在最上层</div>
+    </section>
+  </main>
+  <script>
+    const host = document.getElementById("codex-dream-skin-chrome");
+    globalThis.__CODEX_DREAM_SKIN_VISUALIZER_RUNTIME__.mount({
+      host,
+      config: { type: "sonic-topography", endpoint: "http://127.0.0.1:17861", sensitivity: 1, maxFps: 18 },
+      window,
+      document,
+    });
+    const toggle = document.getElementById("sidebar-toggle");
+    const state = document.getElementById("drawer-state");
+    toggle.addEventListener("click", () => {
+      const open = toggle.getAttribute("aria-expanded") !== "true";
+      toggle.setAttribute("aria-expanded", String(open));
+      state.textContent = open ? "菜单已打开" : "菜单已关闭";
+    });
+    document.getElementById("content-action").addEventListener("click", (event) => {
+      event.currentTarget.textContent = "交互正常";
+    });
+  </script>
+</body>
+</html>

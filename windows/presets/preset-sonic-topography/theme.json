@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 2,
+  "id": "preset-sonic-topography",
+  "name": "Sonic Topography · 声学地形",
+  "brandSubtitle": "SONIC TOPOGRAPHY",
+  "tagline": "A breathing map of bass, rhythm, light and air.",
+  "image": "background.jpg",
+  "appearance": "dark",
+  "art": {
+    "focusX": 0.52,
+    "focusY": 0.42,
+    "safeArea": "center",
+    "taskMode": "ambient"
+  },
+  "palette": {
+    "accent": "#66e4ff"
+  },
+  "visualizer": {
+    "type": "sonic-topography",
+    "endpoint": "http://127.0.0.1:17861",
+    "sensitivity": 1.15,
+    "maxFps": 30,
+    "paletteMode": "rotate",
+    "paletteIntervalSeconds": 5
+  },
+  "attribution": {
+    "project": "yin-yizhen/sonic-topography",
+    "url": "https://github.com/yin-yizhen/sonic-topography",
+    "license": "Non-Commercial Learning License; personal non-commercial use only."
+  }
+}

@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Dream Skin · Music Visualizer Demo</title>
+  <style>
+    :root { color-scheme: dark; font-family: "Segoe UI Variable", "Microsoft YaHei UI", sans-serif; }
+    * { box-sizing: border-box; }
+    body { margin: 0; overflow: hidden; background: #03040b; color: #f6f3ff; }
+    #visualizer { position: fixed; inset: 0; }
+    .controls {
+      position: fixed; z-index: 2; top: 22px; left: 50%; transform: translateX(-50%);
+      display: flex; align-items: center; gap: 8px; padding: 7px;
+      border: 1px solid rgba(255,255,255,.14); border-radius: 14px;
+      background: rgba(7,8,16,.68); box-shadow: 0 16px 48px rgba(0,0,0,.3);
+      backdrop-filter: blur(18px);
+    }
+    button {
+      min-height: 38px; padding: 0 14px; border: 0; border-radius: 9px;
+      background: transparent; color: rgba(255,255,255,.66); cursor: pointer;
+      font: inherit; font-size: 13px;
+    }
+    button:hover { color: #fff; background: rgba(255,255,255,.08); }
+    button[aria-pressed="true"] { color: #fff; background: rgba(145,89,255,.28); }
+    .status { padding: 0 9px; color: rgba(255,255,255,.46); font-size: 12px; white-space: nowrap; }
+    .status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 7px; border-radius: 50%; background: #687080; }
+    .status.live::before { background: #52e6b0; box-shadow: 0 0 10px rgba(82,230,176,.7); }
+    @media (max-width: 680px) {
+      .controls { top: 12px; width: calc(100% - 24px); flex-wrap: wrap; justify-content: center; }
+      .status { flex-basis: 100%; text-align: center; }
+    }
+  </style>
+  <script src="../assets/music-visualizer.js"></script>
+</head>
+<body>
+  <div id="visualizer" aria-hidden="true"></div>
+  <nav class="controls" aria-label="音乐可视化主题预览">
+    <button type="button" data-theme="sonic-topography" aria-pressed="true">Sonic Topography</button>
+    <span id="status" class="status">等待音频桥</span>
+  </nav>
+  <script>
+    const host = document.getElementById("visualizer");
+    const status = document.getElementById("status");
+    let controller = null;
+    const activate = (type) => {
+      controller?.destroy();
+      controller = globalThis.__CODEX_DREAM_SKIN_VISUALIZER_RUNTIME__.mount({
+        host,
+        config: { type, endpoint: "http://127.0.0.1:17861", sensitivity: 1.1, maxFps: 30 },
+        window,
+        document,
+      });
+      for (const button of document.querySelectorAll("[data-theme]")) {
+        button.setAttribute("aria-pressed", String(button.dataset.theme === type));
+      }
+    };
+    for (const button of document.querySelectorAll("[data-theme]")) {
+      button.addEventListener("click", () => activate(button.dataset.theme));
+    }
+    const updateStatus = async () => {
+      try {
+        const response = await fetch("http://127.0.0.1:17861/health", { cache: "no-store" });
+        const health = await response.json();
+        const live = health.service === "codex-dream-skin-audio" && health.capture === "live";
+        status.classList.toggle("live", live);
+        status.textContent = live ? "系统音频已连接" : "闲置动画 · 等待音频";
+      } catch {
+        status.classList.remove("live");
+        status.textContent = "闲置动画 · 音频桥未启动";
+      }
+    };
+    activate("sonic-topography");
+    updateStatus();
+    setInterval(updateStatus, 1200);
+  </script>
+</body>
+</html>

@@ -1,0 +1,26 @@
+**/.DS_Store
+*.log
+*.tmp
+.DS_Store
+.idea/
+.vscode/
+README.preview.html
+docs/readme-preview.html
+release/
+runtime/
+
+# local agent context
+AGENTS.md
+TASK_PROGRESS.md
+.playwright-cli/
+
+# generated local diagnostics and caches
+**/__pycache__/
+*.py[cod]
+*.tgz
+windows/scripts/vendor/ws-deps/
+/*.mp4
+windows/demo/*.png
+windows/demo/*.mp4
+!windows/demo/sonic-topography-demo.png
+!windows/demo/sonic-topography-demo.mp4

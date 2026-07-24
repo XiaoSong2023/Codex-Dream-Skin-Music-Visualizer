@@ -1,0 +1,209 @@
+/* Background-only contract for audio-reactive themes.
+   This file intentionally changes no dimensions, positions, overflow rules,
+   transitions, transforms, or pointer behavior in the native Codex shell. */
+:root.codex-dream-skin {
+  --dream-wallpaper-base: #f6f7f9;
+  --dream-wallpaper-main: rgb(255 255 255 / .68);
+  --dream-wallpaper-sidebar: rgb(250 251 253 / .88);
+  --dream-wallpaper-raised: rgb(255 255 255 / .94);
+  --dream-wallpaper-line: rgb(20 28 42 / .12);
+}
+
+:root.codex-dream-skin.dream-theme-dark {
+  --dream-wallpaper-base: #060810;
+  --dream-wallpaper-main: rgb(12 16 27 / .68);
+  --dream-wallpaper-sidebar: rgb(9 12 21 / .88);
+  --dream-wallpaper-raised: rgb(19 24 37 / .94);
+  --dream-wallpaper-line: rgb(235 241 255 / .13);
+}
+
+/* Preserve Sonic Topography's nocturnal cyan/orange scene instead of washing
+   it out with the generic light wallpaper veil. Native Codex surfaces remain
+   translucent and raised controls retain a stronger readability layer. */
+:root.codex-dream-skin.dream-visualizer-sonic-topography {
+  color-scheme: dark;
+  --dream-wallpaper-base: #03070d;
+  --dream-wallpaper-main: transparent;
+  --dream-wallpaper-sidebar: rgb(3 7 13 / .34);
+  --dream-wallpaper-raised: rgb(7 11 22 / .78);
+  --dream-wallpaper-line: rgb(180 236 255 / .18);
+  --dream-wallpaper-text: #f8fbff;
+  --dream-wallpaper-muted: #cbd7e7;
+  --color-token-foreground: #f8fbff;
+  --color-token-text-primary: #f8fbff;
+  --color-token-text-secondary: #d7e0ec;
+  --color-token-conversation-body: #f8fbff;
+  --color-token-button-tertiary-foreground: #f8fbff;
+  --color-token-dropdown-background: rgb(7 11 22);
+  --color-token-dropdown-foreground: #f8fbff;
+  --color-token-list-hover-background: rgb(255 255 255 / .11);
+}
+
+html.codex-dream-skin,
+html.codex-dream-skin body {
+  min-height: 100%;
+  background: var(--dream-wallpaper-base) !important;
+}
+
+html.codex-dream-skin body {
+  isolation: isolate;
+}
+
+#codex-dream-skin-chrome {
+  display: none !important;
+  pointer-events: none !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active #codex-dream-skin-chrome {
+  display: block !important;
+  position: fixed;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: var(--dream-wallpaper-base);
+  pointer-events: none !important;
+}
+
+#codex-dream-skin-visualizer {
+  display: block;
+  width: 100%;
+  height: 100%;
+  opacity: .94;
+  pointer-events: none !important;
+}
+
+html.codex-dream-skin.dream-visualizer-sonic-topography #codex-dream-skin-visualizer {
+  opacity: 1;
+}
+
+/* Only paint existing native surfaces. No layout property is overridden. */
+html.codex-dream-skin.dream-visualizer-active main.main-surface {
+  background: var(--dream-wallpaper-main) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+/* Sonic uses an unobstructed canvas. The native Codex light theme otherwise
+   leaves dark-purple token text over the scene, so promote only reading and
+   navigation text to white while preserving warning/success accent colors. */
+html.codex-dream-skin.dream-visualizer-active body,
+html.codex-dream-skin.dream-visualizer-active main.main-surface,
+html.codex-dream-skin.dream-visualizer-active aside.app-shell-left-panel {
+  color: var(--dream-wallpaper-text) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  :is(main.main-surface, aside.app-shell-left-panel)
+  :is(
+    p, h1, h2, h3, h4, h5, h6, article,
+    [data-message-author-role],
+    [class*="text-token-text"],
+    [class*="text-token-foreground"]
+  ) {
+  color: var(--dream-wallpaper-text) !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .72);
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  :is(main.main-surface, aside.app-shell-left-panel)
+  :is(button, a, [role="button"]) {
+  color: var(--dream-wallpaper-text);
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  :is(
+    main.main-surface,
+    aside.app-shell-left-panel,
+    [class~="group/application-menu-top-bar"]
+  ) :where(*) {
+  color: var(--dream-wallpaper-text) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  :is(input, textarea, .ProseMirror)::placeholder {
+  color: var(--dream-wallpaper-muted) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  [class*="text-token-conversation-body"],
+html.codex-dream-skin.dream-visualizer-active
+  [class*="text-token-conversation-body"] *:not(button) {
+  color: var(--dream-wallpaper-text) !important;
+  text-shadow: 0 1px 3px rgb(0 0 0 / .78);
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  [role="status"].bg-token-main-surface-primary {
+  color: var(--dream-wallpaper-text) !important;
+  background: var(--dream-wallpaper-raised) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+  box-shadow: 0 10px 28px rgb(0 0 0 / .34);
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  [role="status"].bg-token-main-surface-primary button,
+html.codex-dream-skin.dream-visualizer-active
+  [role="status"].bg-token-main-surface-primary button * {
+  color: var(--dream-wallpaper-text) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  [role="status"].bg-token-main-surface-primary button {
+  background: rgb(7 11 22 / .72) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+/* Account and quota menus are portalled outside the sidebar. Their native
+   light-theme dropdown token would otherwise produce white-on-white labels
+   such as "升级至 Pro" after the visualizer promotes UI text to white. */
+html.codex-dream-skin.dream-visualizer-active [role="menu"] {
+  color: var(--dream-wallpaper-text) !important;
+  background: rgb(7 11 22 / .94) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active [role="menu"] :where(*) {
+  color: var(--dream-wallpaper-text) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  button[class*="bg-token-bg"] {
+  color: var(--dream-wallpaper-text) !important;
+  background-color: rgb(7 11 22 / .68) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active
+  .composer-surface-chrome button[class~="bg-token-foreground"],
+html.codex-dream-skin.dream-visualizer-active
+  .composer-surface-chrome button[class~="bg-token-foreground"] * {
+  color: #07111d !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active aside.app-shell-left-panel {
+  background: var(--dream-wallpaper-sidebar) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active main.main-surface > header.app-header-tint,
+html.codex-dream-skin.dream-visualizer-active [class~="group/application-menu-top-bar"] {
+  background: var(--dream-wallpaper-sidebar) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active main.main-surface [role="main"],
+html.codex-dream-skin.dream-visualizer-active .dream-home,
+html.codex-dream-skin.dream-visualizer-active .dream-task,
+html.codex-dream-skin.dream-visualizer-active .app-shell-main-content-frame,
+html.codex-dream-skin.dream-visualizer-active .app-shell-main-content-top-fade {
+  background: transparent !important;
+}
+
+html.codex-dream-skin.dream-visualizer-active .composer-surface-chrome,
+html.codex-dream-skin.dream-visualizer-active .dream-home-utility {
+  background: var(--dream-wallpaper-raised) !important;
+  border-color: var(--dream-wallpaper-line) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #codex-dream-skin-visualizer { opacity: .68; }
+}
